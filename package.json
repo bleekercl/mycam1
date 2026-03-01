@@ -1,0 +1,26 @@
+{
+  "name": "mycam-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local Camo Studio-inspired app with AI layer generation and mask tooling",
+  "workspaces": [
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace apps/backend\" \"npm run dev --workspace apps/frontend\"",
+    "dev:backend": "npm run dev --workspace apps/backend",
+    "dev:frontend": "npm run dev --workspace apps/frontend",
+    "dev:faceswap": "cd apps/faceswap && .venv/bin/python -m uvicorn server:app --host 0.0.0.0 --port 4001 --reload",
+    "dev:all": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:faceswap\"",
+    "setup:faceswap": "cd apps/faceswap && bash setup.sh",
+    "build": "npm run build --workspace apps/backend && npm run build --workspace apps/frontend",
+    "lint": "npm run lint --workspace apps/backend && npm run lint --workspace apps/frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
